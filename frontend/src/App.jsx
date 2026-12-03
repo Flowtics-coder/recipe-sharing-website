@@ -8,6 +8,9 @@ import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
 import AdminUsers from './pages/AdminUsers.jsx';
 import NotFound from './pages/NotFound.jsx';
+import CreateRecipe from './pages/CreateRecipe.jsx';
+import RecipeDetail from './pages/RecipeDetail.jsx';
+import EditRecipe from './pages/EditRecipe.jsx';
 
 export default function App() {
   return (
@@ -19,6 +22,12 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+
+          {/* Khu vực công thức nấu ăn (Module B - Phong) */}
+          <Route path="/recipes/create" element={<ProtectedRoute><CreateRecipe /></ProtectedRoute>} />
+          <Route path="/recipes/edit/:id" element={<ProtectedRoute><EditRecipe /></ProtectedRoute>} />
+          <Route path="/recipes/:id" element={<RecipeDetail />} />
+
           {/* Khu vực admin: chỉ vai trò admin vào được; các trang admin khác thêm vào đây */}
           <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminLayout /></ProtectedRoute>}>
             <Route index element={<Navigate to="users" replace />} />
