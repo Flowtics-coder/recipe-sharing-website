@@ -1,0 +1,344 @@
+/* Tông màu đồng bộ với giao diện Góc Bếp */
+.recipe-page {
+  max-width: 820px;
+  margin: 32px auto 64px;
+  padding: 0 16px;
+  color: #163028;
+}
+
+.recipe-card {
+  background: #ffffff;
+  border: 1px solid #e6e1d5;
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 6px 24px rgba(15, 46, 36, 0.05);
+}
+
+.recipe-header {
+  margin-bottom: 24px;
+  border-bottom: 1px solid #efeae0;
+  padding-bottom: 16px;
+}
+
+.recipe-title {
+  margin: 0 0 8px;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #0f2e24;
+}
+
+.recipe-subtitle {
+  margin: 0;
+  color: #5b6d66;
+  font-size: 0.95rem;
+}
+
+.recipe-alert {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+/* Form */
+.recipe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #163028;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #d5cfc2;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #fdfcf9;
+  color: #163028;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: #1b4d3e;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(27, 77, 62, 0.12);
+}
+
+.image-preview {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 8px;
+  border: 1px solid #e6e1d5;
+}
+
+/* Danh sách input động */
+.dynamic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dynamic-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.step-badge {
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #1b4d3e;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Nút bấm bo tròn giống nút Đăng nhập / Đăng ký */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.btn-primary {
+  background: #1b4d3e;
+  color: #ffffff;
+  border: 1px solid #1b4d3e;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #143a2f;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #1b4d3e;
+  border: 1px solid #1b4d3e;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.btn-outline:hover {
+  background: #f2f7f5;
+}
+
+.btn-add {
+  align-self: flex-start;
+  background: #f5f2ea;
+  color: #1b4d3e;
+  border: 1px dashed #1b4d3e;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background: #e9f2ee;
+}
+
+.btn-remove {
+  background: #ffffff;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-remove:hover:not(:disabled) {
+  background: #fef2f2;
+}
+
+.btn-remove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: #ffffff;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-danger:hover {
+  background: #fef2f2;
+}
+
+/* Trang chi tiết món ăn */
+.recipe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.meta-pill {
+  background: #f4f1e8;
+  color: #163028;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  border: 1px solid #e6e0d0;
+}
+
+.meta-pill--accent {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fde68a;
+  font-weight: 600;
+}
+
+.recipe-hero-img {
+  width: 100%;
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  border: 1px solid #e6e1d5;
+}
+
+.recipe-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #2f433c;
+  margin: 0 0 28px;
+}
+
+.recipe-section {
+  margin-top: 28px;
+}
+
+.recipe-section-title {
+  font-size: 1.25rem;
+  color: #0f2e24;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #d97706;
+  display: inline-block;
+}
+
+.ingredient-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.ingredient-item {
+  background: #faf8f2;
+  border: 1px solid #ebe6d9;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #faf8f2;
+  border: 1px solid #ebe6d9;
+  padding: 14px 16px;
+  border-radius: 12px;
+  line-height: 1.6;
+}
+
+.interaction-box {
+  margin-top: 36px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #faf8f2;
+  border: 1px dashed #c9c2b2;
+  color: #6b7b74;
+  text-align: center;
+}
+
+.recipe-status {
+  text-align: center;
+  margin-top: 48px;
+  color: #5b6d66;
+}
+
+@media (max-width: 600px) {
+  .recipe-card {
+    padding: 20px;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

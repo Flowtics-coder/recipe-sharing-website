@@ -44,7 +44,7 @@ export default function Navbar() {
         <div className={`nav-collapse ${open ? 'open' : ''}`}>
           <nav className="nav-links" aria-label="Điều hướng chính">
             <NavLink to="/" end>Trang chủ</NavLink>
-            {user && <NavLink to="/profile">Của tôi</NavLink>}
+            {user && <NavLink to="/recipes/create">Đăng công thức</NavLink>}
             {user?.role === 'admin' && <NavLink to="/admin">Quản trị</NavLink>}
           </nav>
           <div className="nav-actions">

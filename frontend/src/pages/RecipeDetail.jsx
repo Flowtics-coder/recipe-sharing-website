@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { deleteRecipe, fetchRecipeById } from '../api/recipeApi';
+import { deleteRecipe, fetchRecipeById, getAuthInfo, isValidImageUrl } from '../api/recipeApi';
+import './Recipe.css';
 
 export default function RecipeDetail() {
   const { id } = useParams();
@@ -28,7 +29,7 @@ export default function RecipeDetail() {
     if (!window.confirm('Bạn có chắc muốn xóa công thức này không?')) return;
 
     try {
-      const token = localStorage.getItem('token');
+      const { token } = getAuthInfo();
       await deleteRecipe(id, token);
       navigate('/');
     } catch (err) {
@@ -36,71 +37,76 @@ export default function RecipeDetail() {
     }
   };
 
-  if (loading) return <p style={{ textAlign: 'center', marginTop: '32px' }}>Đang tải công thức...</p>;
-  if (error) return <p style={{ color: 'red', textAlign: 'center', marginTop: '32px' }}>{error}</p>;
+  if (loading) return <p className="recipe-status">Đang tải công thức...</p>;
+  if (error) return <div className="recipe-page"><div className="recipe-alert">{error}</div></div>;
   if (!recipe) return null;
 
-  // Kiểm tra quyền chủ bài viết (tạm mở nút Sửa/Xóa khi chưa có user để bạn tự test)
-  let currentUser = null;
-  try {
-    currentUser = JSON.parse(localStorage.getItem('user'));
-  } catch {
-    currentUser = null;
-  }
-  const currentUserId = currentUser?._id || currentUser?.id;
+  const { userId, role } = getAuthInfo();
   const authorId = recipe.author?._id || recipe.author;
-  const canEdit = !currentUserId || currentUserId === authorId;
+  const canEdit = !userId || userId === authorId || role === 'admin';
 
   return (
-    <div style={{ maxWidth: '800px', margin: '32px auto', padding: '0 16px' }}>
-      <h1>{recipe.title}</h1>
-      <p style={{ color: '#555' }}>
-        Danh mục: <strong>{recipe.category}</strong> | Thời gian: <strong>{recipe.cookingTime} phút</strong> | Tác giả:{' '}
-        <strong>{recipe.author?.name || 'Thành viên'}</strong>
-      </p>
+    <div className="recipe-page">
+      <div className="recipe-card">
+        <h1 className="recipe-title">{recipe.title}</h1>
 
-      {canEdit && (
-        <div style={{ display: 'flex', gap: '12px', margin: '16px 0' }}>
-          <Link to={`/recipes/edit/${recipe._id}`}>
-            <button type="button">Chỉnh sửa</button>
-          </Link>
-          <button type="button" onClick={handleDelete} style={{ color: 'red' }}>
-            Xóa công thức
-          </button>
+        <div className="recipe-meta">
+          <span className="meta-pill meta-pill--accent">{recipe.category}</span>
+          <span className="meta-pill">⏱ {recipe.cookingTime} phút</span>
+          <span className="meta-pill">👨‍🍳 {recipe.author?.name || 'Thành viên'}</span>
         </div>
-      )}
 
-      {recipe.image && (
-        <img
-          src={recipe.image}
-          alt={recipe.title}
-          style={{ width: '100%', maxHeight: '420px', objectFit: 'cover', borderRadius: '8px', marginBottom: '16px' }}
-        />
-      )}
+        {canEdit && (
+          <div className="btn-row" style={{ marginBottom: '24px' }}>
+            <Link to={`/recipes/edit/${recipe._id}`} className="btn-outline">
+              Chỉnh sửa
+            </Link>
+            <button type="button" onClick={handleDelete} className="btn-danger">
+              Xóa công thức
+            </button>
+          </div>
+        )}
 
-      <p>{recipe.description}</p>
+        {isValidImageUrl(recipe.image) && (
+          <img
+            src={recipe.image}
+            alt={recipe.title}
+            className="recipe-hero-img"
+            onError={(e) => {
+              e.currentTarget.style.display = 'none';
+            }}
+          />
+        )}
 
-      <h3>Nguyên liệu</h3>
-      <ul>
-        {recipe.ingredients?.map((item, idx) => (
-          <li key={idx}>{item}</li>
-        ))}
-      </ul>
+        <p className="recipe-desc">{recipe.description}</p>
 
-      <h3>Các bước thực hiện</h3>
-      <ol>
-        {recipe.steps?.map((step, idx) => (
-          <li key={idx} style={{ marginBottom: '8px' }}>
-            {step}
-          </li>
-        ))}
-      </ol>
+        <section className="recipe-section">
+          <h3 className="recipe-section-title">Nguyên liệu</h3>
+          <ul className="ingredient-list">
+            {recipe.ingredients?.map((item, idx) => (
+              <li key={idx} className="ingredient-item">
+                • {item}
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <hr style={{ margin: '32px 0' }} />
+        <section className="recipe-section">
+          <h3 className="recipe-section-title">Các bước thực hiện</h3>
+          <ol className="step-list">
+            {recipe.steps?.map((step, idx) => (
+              <li key={idx} className="step-item">
+                <span className="step-badge">{idx + 1}</span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      {/* Khu vực dành sẵn cho Dũng (Module C) nhúng nút Like & Bình luận */}
-      <div id="interaction-section">
-        <p style={{ color: '#888' }}>Khu vực Thả tim & Bình luận (Module C)</p>
+        {/* Khu vực dành sẵn cho Dũng (Module C) nhúng nút Like & Bình luận */}
+        <div id="interaction-section" className="interaction-box">
+          Khu vực Thả tim & Bình luận (Module C)
+        </div>
       </div>
     </div>
   );
