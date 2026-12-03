@@ -34,7 +34,7 @@ app.use('/api/recipes', require('./routes/recipeRoutes'));
 
 // 3. Dũng (Comment & Like)
 // app.use('/api/comments', require('./routes/commentRoutes'));
-
+app.use('/api', require('./routes/interactionRoutes'));
 // 4. Quân (Search & Collection)
 // app.use('/api/collections', require('./routes/collectionRoutes'));
 // app.use('/api/search', require('./routes/searchRoutes'));
