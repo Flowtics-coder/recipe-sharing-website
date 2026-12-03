@@ -30,7 +30,7 @@ app.get('/', (req, res) => {
 // app.use('/api/users', require('./routes/userRoutes'));
 
 // 2. Phong (Recipe)
-// app.use('/api/recipes', require('./routes/recipeRoutes'));
+app.use('/api/recipes', require('./routes/recipeRoutes'));
 
 // 3. Dũng (Comment & Like)
 // app.use('/api/comments', require('./routes/commentRoutes'));
