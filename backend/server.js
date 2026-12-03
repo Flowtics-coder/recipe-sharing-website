@@ -26,8 +26,8 @@ app.get('/', (req, res) => {
 // ==========================================
 
 // 1. Đỗ (Auth & User)
-// app.use('/api/auth', require('./routes/authRoutes'));
-// app.use('/api/users', require('./routes/userRoutes'));
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/users', require('./routes/userRoutes'));
 
 // 2. Phong (Recipe)
 app.use('/api/recipes', require('./routes/recipeRoutes'));

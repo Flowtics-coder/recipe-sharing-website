@@ -1,22 +1,41 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import CreateRecipe from './pages/CreateRecipe';
-import RecipeDetail from './pages/RecipeDetail';
-import EditRecipe from './pages/EditRecipe';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Navbar from './components/Navbar.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import AdminLayout from './components/AdminLayout.jsx';
+import Home from './pages/Home.jsx';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import Profile from './pages/Profile.jsx';
+import AdminUsers from './pages/AdminUsers.jsx';
+import NotFound from './pages/NotFound.jsx';
+import CreateRecipe from './pages/CreateRecipe.jsx';
+import RecipeDetail from './pages/RecipeDetail.jsx';
+import EditRecipe from './pages/EditRecipe.jsx';
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <nav style={{ padding: '12px 16px', borderBottom: '1px solid #ddd', display: 'flex', gap: '16px' }}>
-        <Link to="/">Trang chủ</Link>
-        <Link to="/recipes/create">+ Đăng công thức</Link>
-      </nav>
+    <>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
 
-      <Routes>
-        <Route path="/" element={<h2 style={{ textAlign: 'center', marginTop: '32px' }}>Trang chủ (Quân sẽ ghép vào đây)</h2>} />
-        <Route path="/recipes/create" element={<CreateRecipe />} />
-        <Route path="/recipes/edit/:id" element={<EditRecipe />} />
-        <Route path="/recipes/:id" element={<RecipeDetail />} />
-      </Routes>
-    </BrowserRouter>
+          {/* Khu vực công thức nấu ăn (Module B - Phong) */}
+          <Route path="/recipes/create" element={<ProtectedRoute><CreateRecipe /></ProtectedRoute>} />
+          <Route path="/recipes/edit/:id" element={<ProtectedRoute><EditRecipe /></ProtectedRoute>} />
+          <Route path="/recipes/:id" element={<RecipeDetail />} />
+
+          {/* Khu vực admin: chỉ vai trò admin vào được; các trang admin khác thêm vào đây */}
+          <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminLayout /></ProtectedRoute>}>
+            <Route index element={<Navigate to="users" replace />} />
+            <Route path="users" element={<AdminUsers />} />
+          </Route>
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </>
   );
 }
