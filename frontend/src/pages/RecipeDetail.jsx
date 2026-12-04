@@ -4,6 +4,7 @@ import { deleteRecipe, fetchRecipeById, getAuthInfo, isValidImageUrl } from '../
 import './Recipe.css';
 import LikeButton from '../components/LikeButton';
 import CommentSection from '../components/CommentSection';
+import SaveToCollectionButton from '../components/SaveTocollectionButton';
 
 export default function RecipeDetail() {
   const { id } = useParams();
@@ -51,6 +52,7 @@ export default function RecipeDetail() {
     <div className="recipe-page">
       <div className="recipe-card">
         <h1 className="recipe-title">{recipe.title}</h1>
+        <SaveToCollectionButton recipeId={recipe._id} />
 
         <div className="recipe-meta">
           <span className="meta-pill meta-pill--accent">{recipe.category}</span>
