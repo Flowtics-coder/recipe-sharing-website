@@ -45,6 +45,7 @@ export default function Navbar() {
           <nav className="nav-links" aria-label="Điều hướng chính">
             <NavLink to="/" end>Trang chủ</NavLink>
             {user && <NavLink to="/recipes/create">Đăng công thức</NavLink>}
+            {user && <NavLink to="/collections">Bộ sưu tập</NavLink>}
             {user?.role === 'admin' && <NavLink to="/admin">Quản trị</NavLink>}
           </nav>
           <div className="nav-actions">

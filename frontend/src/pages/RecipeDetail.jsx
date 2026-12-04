@@ -4,7 +4,7 @@ import { deleteRecipe, fetchRecipeById, getAuthInfo, isValidImageUrl } from '../
 import './Recipe.css';
 import LikeButton from '../components/LikeButton';
 import CommentSection from '../components/CommentSection';
-import SaveToCollectionButton from '../components/SaveTocollectionButton';
+import SaveToCollectionButton from '../components/SaveToCollectionButton';
 
 export default function RecipeDetail() {
   const { id } = useParams();
