@@ -36,7 +36,7 @@ app.use('/api/recipes', require('./routes/recipeRoutes'));
 // app.use('/api/comments', require('./routes/commentRoutes'));
 app.use('/api', require('./routes/interactionRoutes'));
 // 4. Quân (Search & Collection)
-// app.use('/api/collections', require('./routes/collectionRoutes'));
+app.use('/api/collections', require('./routes/collectionRoutes'));
 // app.use('/api/search', require('./routes/searchRoutes'));
 
 // Middleware xử lý lỗi tập trung
