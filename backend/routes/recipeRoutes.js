@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { protect } = require('../middleware/authMiddleware');
 const {
   getRecipes,
   getRecipeById,
@@ -8,14 +9,13 @@ const {
   deleteRecipe,
 } = require('../controllers/recipeController');
 
-// Sau này khi Đỗ merge Auth xong, chỉ cần thêm middleware protect vào POST, PUT, DELETE
 router.route('/')
   .get(getRecipes)
-  .post(createRecipe);
+  .post(protect, createRecipe);
 
 router.route('/:id')
   .get(getRecipeById)
-  .put(updateRecipe)
-  .delete(deleteRecipe);
+  .put(protect, updateRecipe)
+  .delete(protect, deleteRecipe);
 
 module.exports = router;
