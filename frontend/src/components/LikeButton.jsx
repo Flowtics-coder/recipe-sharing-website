@@ -1,14 +1,20 @@
-import { useState, useContext } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
-// Giả sử nhóm dùng AuthContext theo yêu cầu đề bài
-import { AuthContext } from '../context/AuthContext'; 
+import { useAuth } from '../context/AuthContext';
 
 const LikeButton = ({ recipeId, initialLikes = [] }) => {
-  const { user, token } = useContext(AuthContext);
+  const { user } = useAuth();
   const [likes, setLikes] = useState(initialLikes);
   const [loading, setLoading] = useState(false);
 
-  const isLiked = user ? likes.includes(user._id) : false;
+  useEffect(() => {
+    setLikes(initialLikes);
+  }, [initialLikes]);
+
+  const userId = user?._id || user?.id;
+  const isLiked = userId
+    ? likes.some((item) => (item?._id || item)?.toString() === userId.toString())
+    : false;
 
   const handleToggleLike = async () => {
     if (!user) {
@@ -19,12 +25,13 @@ const LikeButton = ({ recipeId, initialLikes = [] }) => {
 
     try {
       setLoading(true);
+      const token = localStorage.getItem('token');
       const res = await axios.post(
         `http://localhost:5000/api/recipes/${recipeId}/like`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setLikes(res.data.likes);
+      setLikes(res.data.likes || res.data.data?.likes || []);
     } catch (error) {
       console.error('Lỗi khi like:', error);
       alert(error.response?.data?.message || 'Có lỗi xảy ra');
@@ -35,17 +42,25 @@ const LikeButton = ({ recipeId, initialLikes = [] }) => {
 
   return (
     <button
+      type="button"
       onClick={handleToggleLike}
       disabled={loading}
-      className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium transition ${
-        isLiked
-          ? 'bg-red-500 text-white hover:bg-red-600'
-          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-      }`}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '8px',
+        padding: '8px 18px',
+        borderRadius: '999px',
+        border: isLiked ? '1.5px solid #d9482b' : '1.5px solid #e6e2d3',
+        background: isLiked ? '#fdecea' : '#fff',
+        color: isLiked ? '#d9482b' : '#26302b',
+        fontWeight: 600,
+        cursor: loading ? 'not-allowed' : 'pointer',
+      }}
     >
       <span>{isLiked ? '❤️' : '🤍'}</span>
       <span>{isLiked ? 'Đã thích' : 'Thích'}</span>
-      <span className="font-bold">({likes.length})</span>
+      <span>({likes.length})</span>
     </button>
   );
 };

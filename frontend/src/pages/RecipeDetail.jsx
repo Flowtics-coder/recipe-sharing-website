@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { deleteRecipe, fetchRecipeById, getAuthInfo, isValidImageUrl } from '../api/recipeApi';
 import './Recipe.css';
+import LikeButton from '../components/LikeButton';
+import CommentSection from '../components/CommentSection';
 
 export default function RecipeDetail() {
   const { id } = useParams();
@@ -103,9 +105,11 @@ export default function RecipeDetail() {
           </ol>
         </section>
 
-        {/* Khu vực dành sẵn cho Dũng (Module C) nhúng nút Like & Bình luận */}
-        <div id="interaction-section" className="interaction-box">
-          Khu vực Thả tim & Bình luận (Module C)
+        <div style={{ marginTop: '32px', paddingTop: '24px', borderTop: '1px solid #efeae0' }}>
+          <div style={{ marginBottom: '20px' }}>
+            <LikeButton recipeId={id} initialLikes={recipe.likes || []} />
+          </div>
+          <CommentSection recipeId={id} />
         </div>
       </div>
     </div>

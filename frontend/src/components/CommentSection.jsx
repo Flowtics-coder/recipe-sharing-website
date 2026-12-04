@@ -1,27 +1,26 @@
-import { useState, useEffect, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { AuthContext } from '../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
 const API_URL = 'http://localhost:5000/api';
 
 const CommentSection = ({ recipeId }) => {
-  const { user, token } = useContext(AuthContext);
+  const { user } = useAuth();
   const [comments, setComments] = useState([]);
   const [content, setContent] = useState('');
   const [rating, setRating] = useState(5);
   const [loading, setLoading] = useState(false);
 
-  // State phục vụ việc sửa bình luận
   const [editingId, setEditingId] = useState(null);
   const [editContent, setEditContent] = useState('');
   const [editRating, setEditRating] = useState(5);
 
-  // 1. Lấy danh sách bình luận
   useEffect(() => {
     const fetchComments = async () => {
       try {
         const res = await axios.get(`${API_URL}/recipes/${recipeId}/comments`);
-        setComments(res.data.data);
+        const list = res.data.data || res.data;
+        setComments(Array.isArray(list) ? list : []);
       } catch (error) {
         console.error('Lỗi tải bình luận:', error);
       }
@@ -29,19 +28,20 @@ const CommentSection = ({ recipeId }) => {
     if (recipeId) fetchComments();
   }, [recipeId]);
 
-  // 2. Đăng bình luận mới
   const handleCreate = async (e) => {
     e.preventDefault();
     if (!content.trim()) return;
 
     try {
       setLoading(true);
+      const token = localStorage.getItem('token');
       const res = await axios.post(
         `${API_URL}/recipes/${recipeId}/comments`,
         { content, rating },
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setComments([res.data.data, ...comments]);
+      const created = res.data.data || res.data;
+      setComments([created, ...comments]);
       setContent('');
       setRating(5);
     } catch (error) {
@@ -51,35 +51,33 @@ const CommentSection = ({ recipeId }) => {
     }
   };
 
-  // 3. Bắt đầu sửa bình luận
   const startEdit = (comment) => {
     setEditingId(comment._id);
     setEditContent(comment.content);
-    setEditRating(comment.rating);
+    setEditRating(comment.rating || 5);
   };
 
-  // 4. Lưu bình luận đã sửa
   const handleUpdate = async (commentId) => {
     if (!editContent.trim()) return;
     try {
+      const token = localStorage.getItem('token');
       const res = await axios.put(
         `${API_URL}/comments/${commentId}`,
         { content: editContent, rating: editRating },
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      setComments(
-        comments.map((c) => (c._id === commentId ? res.data.data : c))
-      );
+      const updated = res.data.data || res.data;
+      setComments(comments.map((c) => (c._id === commentId ? updated : c)));
       setEditingId(null);
     } catch (error) {
       alert(error.response?.data?.message || 'Lỗi khi cập nhật bình luận');
     }
   };
 
-  // 5. Xóa bình luận
   const handleDelete = async (commentId) => {
     if (!window.confirm('Bạn chắc chắn muốn xóa bình luận này?')) return;
     try {
+      const token = localStorage.getItem('token');
       await axios.delete(`${API_URL}/comments/${commentId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -90,20 +88,28 @@ const CommentSection = ({ recipeId }) => {
   };
 
   return (
-    <div className="mt-8 border-t pt-6">
-      <h3 className="text-xl font-bold mb-4">
+    <div>
+      <h3 style={{ margin: '0 0 16px', color: 'var(--herb-dark)' }}>
         Đánh giá & Bình luận ({comments.length})
       </h3>
 
-      {/* Form thêm bình luận */}
       {user ? (
-        <form onSubmit={handleCreate} className="mb-6 bg-gray-50 p-4 rounded-lg">
-          <div className="mb-3 flex items-center gap-3">
-            <label className="font-medium">Đánh giá của bạn:</label>
+        <form
+          onSubmit={handleCreate}
+          style={{
+            marginBottom: '24px',
+            background: '#faf8f2',
+            border: '1px solid var(--line)',
+            padding: '16px',
+            borderRadius: '12px',
+          }}
+        >
+          <div style={{ marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{ fontWeight: 600 }}>Đánh giá của bạn:</span>
             <select
               value={rating}
               onChange={(e) => setRating(Number(e.target.value))}
-              className="border rounded px-2 py-1 bg-white"
+              style={{ width: 'auto', padding: '6px 10px' }}
             >
               {[5, 4, 3, 2, 1].map((num) => (
                 <option key={num} value={num}>
@@ -118,62 +124,75 @@ const CommentSection = ({ recipeId }) => {
             placeholder="Chia sẻ cảm nhận hoặc mẹo nấu món này..."
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            className="w-full border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-orange-400"
+            style={{
+              width: '100%',
+              padding: '10px 12px',
+              borderRadius: '10px',
+              border: '1.5px solid #cfd1bf',
+              font: 'inherit',
+            }}
             required
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 bg-orange-500 text-white px-5 py-2 rounded-lg font-medium hover:bg-orange-600 disabled:opacity-50"
+            className="btn btn-primary btn-sm"
+            style={{ marginTop: '10px' }}
           >
             {loading ? 'Đang gửi...' : 'Gửi bình luận'}
           </button>
         </form>
       ) : (
-        <p className="mb-6 p-4 bg-yellow-50 text-yellow-800 rounded-lg">
+        <p className="alert" style={{ marginBottom: '20px' }}>
           Vui lòng đăng nhập để bình luận và đánh giá công thức.
         </p>
       )}
 
-      {/* Danh sách bình luận */}
-      <div className="space-y-4">
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {comments.length === 0 ? (
-          <p className="text-gray-500">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
+          <p className="muted">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
         ) : (
           comments.map((comment) => {
             const isOwner = user && comment.user?._id === user._id;
             const isAdmin = user && user.role === 'admin';
 
             return (
-              <div key={comment._id} className="border rounded-lg p-4 bg-white shadow-sm">
-                <div className="flex justify-between items-start">
+              <div
+                key={comment._id}
+                style={{
+                  border: '1px solid var(--line)',
+                  borderRadius: '12px',
+                  padding: '14px 16px',
+                  background: '#fff',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div>
-                    <span className="font-semibold text-gray-800">
+                    <strong style={{ color: 'var(--herb-dark)' }}>
                       {comment.user?.name || 'Người dùng'}
-                    </span>
-                    <span className="ml-2 text-yellow-500 text-sm">
-                      {'⭐'.repeat(comment.rating)}
-                    </span>
-                    <p className="text-xs text-gray-400">
+                    </strong>
+                    {comment.rating && (
+                      <span style={{ marginLeft: '8px', fontSize: '0.9rem' }}>
+                        {'⭐'.repeat(comment.rating)}
+                      </span>
+                    )}
+                    <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
                       {new Date(comment.createdAt).toLocaleString('vi-VN')}
-                    </p>
+                    </div>
                   </div>
 
-                  {/* Nút Sửa / Xóa */}
                   {(isOwner || isAdmin) && editingId !== comment._id && (
-                    <div className="flex gap-2 text-sm">
+                    <div style={{ display: 'flex', gap: '8px' }}>
                       {isOwner && (
-                        <button
-                          onClick={() => startEdit(comment)}
-                          className="text-blue-600 hover:underline"
-                        >
+                        <button type="button" onClick={() => startEdit(comment)} className="link-btn">
                           Sửa
                         </button>
                       )}
                       <button
+                        type="button"
                         onClick={() => handleDelete(comment._id)}
-                        className="text-red-600 hover:underline"
+                        className="link-btn danger"
                       >
                         Xóa
                       </button>
@@ -181,13 +200,12 @@ const CommentSection = ({ recipeId }) => {
                   )}
                 </div>
 
-                {/* Chế độ Sửa hoặc Hiển thị nội dung */}
                 {editingId === comment._id ? (
-                  <div className="mt-3">
+                  <div style={{ marginTop: '10px' }}>
                     <select
                       value={editRating}
                       onChange={(e) => setEditRating(Number(e.target.value))}
-                      className="border rounded px-2 py-1 mb-2"
+                      style={{ width: 'auto', padding: '4px 8px', marginBottom: '8px' }}
                     >
                       {[5, 4, 3, 2, 1].map((num) => (
                         <option key={num} value={num}>
@@ -199,25 +217,33 @@ const CommentSection = ({ recipeId }) => {
                       rows="2"
                       value={editContent}
                       onChange={(e) => setEditContent(e.target.value)}
-                      className="w-full border rounded p-2"
+                      style={{
+                        width: '100%',
+                        padding: '8px 10px',
+                        borderRadius: '8px',
+                        border: '1.5px solid #cfd1bf',
+                        font: 'inherit',
+                      }}
                     />
-                    <div className="mt-2 flex gap-2">
+                    <div style={{ marginTop: '8px', display: 'flex', gap: '8px' }}>
                       <button
+                        type="button"
                         onClick={() => handleUpdate(comment._id)}
-                        className="bg-blue-600 text-white px-3 py-1 rounded text-sm"
+                        className="btn btn-primary btn-sm"
                       >
                         Lưu
                       </button>
                       <button
+                        type="button"
                         onClick={() => setEditingId(null)}
-                        className="bg-gray-300 px-3 py-1 rounded text-sm"
+                        className="btn btn-ghost btn-sm"
                       >
                         Hủy
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <p className="mt-2 text-gray-700 whitespace-pre-line">
+                  <p style={{ margin: '10px 0 0', whiteSpace: 'pre-line' }}>
                     {comment.content}
                   </p>
                 )}
@@ -230,4 +256,4 @@ const CommentSection = ({ recipeId }) => {
   );
 };
 
-export default CommentSection;// Giao dien binh luan cong thuc 
+export default CommentSection;
