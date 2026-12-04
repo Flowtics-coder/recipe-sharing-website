@@ -1,4 +1,20 @@
+
 import { useEffect, useMemo, useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Navbar from "./components/Navbar.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AdminLayout from "./components/AdminLayout.jsx";
+
+import Home from "./pages/Home.jsx";
+import Login from "./pages/Login.jsx";
+import Register from "./pages/Register.jsx";
+import Profile from "./pages/Profile.jsx";
+import AdminUsers from "./pages/AdminUsers.jsx";
+import NotFound from "./pages/NotFound.jsx";
+import CreateRecipe from "./pages/CreateRecipe.jsx";
+import RecipeDetail from "./pages/RecipeDetail.jsx";
+import EditRecipe from "./pages/EditRecipe.jsx";
 
 const SAMPLE_RECIPES = [
   {
@@ -42,47 +58,58 @@ const CATEGORIES = [
   { value: "mon-kho", label: "Món kho" }
 ];
 
-export default function App() {
+function SearchCollection() {
   const [keyword, setKeyword] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
+
   const [collections, setCollections] = useState(() => {
-  try {
-    const saved = localStorage.getItem("recipeCollections");
-    return saved
-      ? JSON.parse(saved)
-      : [{ id: 1, name: "Món ngon cuối tuần", recipeIds: [1] }];
-  } catch {
-    return [{ id: 1, name: "Món ngon cuối tuần", recipeIds: [1] }];
-  }
-});
+    try {
+      const saved = localStorage.getItem("recipeCollections");
+      return saved
+        ? JSON.parse(saved)
+        : [{ id: 1, name: "Món ngon cuối tuần", recipeIds: [1] }];
+    } catch {
+      return [{ id: 1, name: "Món ngon cuối tuần", recipeIds: [1] }];
+    }
+  });
+
   const [selectedCollectionId, setSelectedCollectionId] = useState(1);
   const [newCollectionName, setNewCollectionName] = useState("");
+
   useEffect(() => {
-  localStorage.setItem("recipeCollections", JSON.stringify(collections));
-}, [collections]);
+    localStorage.setItem("recipeCollections", JSON.stringify(collections));
+  }, [collections]);
 
   const filteredRecipes = useMemo(() => {
     return SAMPLE_RECIPES.filter((item) => {
       const matchName = item.title
         .toLowerCase()
         .includes(keyword.trim().toLowerCase());
+
       const matchCat =
-        selectedCategory === "all" || item.category === selectedCategory;
+        selectedCategory === "all" ||
+        item.category === selectedCategory;
+
       return matchName && matchCat;
     });
   }, [keyword, selectedCategory]);
 
   const currentCollection =
-    collections.find((c) => c.id === selectedCollectionId) || collections[0] || null;
+    collections.find((c) => c.id === selectedCollectionId) ||
+    collections[0] ||
+    null;
 
   function handleAddCollection(e) {
     e.preventDefault();
+
     if (!newCollectionName.trim()) return;
+
     const created = {
       id: Date.now(),
       name: newCollectionName.trim(),
       recipeIds: []
     };
+
     setCollections((prev) => [...prev, created]);
     setSelectedCollectionId(created.id);
     setNewCollectionName("");
@@ -90,10 +117,13 @@ export default function App() {
 
   function handleToggleRecipeInCollection(recipeId) {
     if (!currentCollection) return;
+
     setCollections((prev) =>
       prev.map((col) => {
         if (col.id !== currentCollection.id) return col;
+
         const exists = col.recipeIds.includes(recipeId);
+
         return {
           ...col,
           recipeIds: exists
@@ -105,10 +135,24 @@ export default function App() {
   }
 
   return (
-    <div style={{ maxWidth: 1080, margin: "0 auto", padding: 24, fontFamily: "sans-serif" }}>
+    <div
+      style={{
+        maxWidth: 1080,
+        margin: "0 auto",
+        padding: 24,
+        fontFamily: "sans-serif"
+      }}
+    >
       <h1>Tìm kiếm & Bộ sưu tập món ăn</h1>
 
-      <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 20 }}>
+      <div
+        style={{
+          display: "flex",
+          gap: 10,
+          flexWrap: "wrap",
+          marginBottom: 20
+        }}
+      >
         <input
           type="text"
           placeholder="Nhập tên món ăn cần tìm..."
@@ -130,7 +174,15 @@ export default function App() {
         </select>
       </div>
 
-      <form onSubmit={handleAddCollection} style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 20 }}>
+      <form
+        onSubmit={handleAddCollection}
+        style={{
+          display: "flex",
+          gap: 8,
+          flexWrap: "wrap",
+          marginBottom: 20
+        }}
+      >
         <input
           type="text"
           placeholder="Tên bộ sưu tập mới..."
@@ -138,6 +190,7 @@ export default function App() {
           onChange={(e) => setNewCollectionName(e.target.value)}
           style={{ padding: 8, minWidth: 220 }}
         />
+
         <button type="submit" style={{ padding: "8px 14px", cursor: "pointer" }}>
           + Tạo bộ sưu tập
         </button>
@@ -145,7 +198,9 @@ export default function App() {
         {collections.length > 0 && (
           <select
             value={currentCollection?.id || ""}
-            onChange={(e) => setSelectedCollectionId(Number(e.target.value))}
+            onChange={(e) =>
+              setSelectedCollectionId(Number(e.target.value))
+            }
             style={{ padding: 8 }}
           >
             {collections.map((col) => (
@@ -165,7 +220,9 @@ export default function App() {
         }}
       >
         {filteredRecipes.map((recipe) => {
-          const isSaved = currentCollection?.recipeIds.includes(recipe.id) || false;
+          const isSaved =
+            currentCollection?.recipeIds.includes(recipe.id) || false;
+
           return (
             <div
               key={recipe.id}
@@ -179,19 +236,37 @@ export default function App() {
               <img
                 src={recipe.image}
                 alt={recipe.title}
-                style={{ width: "100%", height: 150, objectFit: "cover", display: "block" }}
+                style={{
+                  width: "100%",
+                  height: 150,
+                  objectFit: "cover",
+                  display: "block"
+                }}
               />
+
               <div style={{ padding: "10px 12px" }}>
                 <div style={{ fontSize: 12, color: "#666" }}>
                   {recipe.categoryLabel} • {recipe.cookTime}
                 </div>
-                <h3 style={{ margin: "4px 0 10px" }}>{recipe.title}</h3>
+
+                <h3 style={{ margin: "4px 0 10px" }}>
+                  {recipe.title}
+                </h3>
+
                 <button
                   type="button"
-                  onClick={() => handleToggleRecipeInCollection(recipe.id)}
-                  style={{ width: "100%", padding: "7px 10px", cursor: "pointer" }}
+                  onClick={() =>
+                    handleToggleRecipeInCollection(recipe.id)
+                  }
+                  style={{
+                    width: "100%",
+                    padding: "7px 10px",
+                    cursor: "pointer"
+                  }}
                 >
-                  {isSaved ? "✓ Đã lưu (bấm để gỡ)" : "+ Lưu vào bộ sưu tập"}
+                  {isSaved
+                    ? "✓ Đã lưu (bấm để gỡ)"
+                    : "+ Lưu vào bộ sưu tập"}
                 </button>
               </div>
             </div>
@@ -199,5 +274,67 @@ export default function App() {
         })}
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <Navbar />
+
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<Home />} />
+
+          <Route path="/search" element={<SearchCollection />} />
+
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/recipes/create"
+            element={
+              <ProtectedRoute>
+                <CreateRecipe />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/recipes/edit/:id"
+            element={
+              <ProtectedRoute>
+                <EditRecipe />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="/recipes/:id" element={<RecipeDetail />} />
+
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute roles={["admin"]}>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="users" replace />} />
+            <Route path="users" element={<AdminUsers />} />
+          </Route>
+
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+    </>
   );
 }
