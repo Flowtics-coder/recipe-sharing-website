@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
 const LikeButton = ({ recipeId, initialLikes = [] }) => {
   const { user } = useAuth();
@@ -27,7 +28,7 @@ const LikeButton = ({ recipeId, initialLikes = [] }) => {
       setLoading(true);
       const token = localStorage.getItem('token');
       const res = await axios.post(
-        `http://localhost:5000/api/recipes/${recipeId}/like`,
+        `${API_BASE_URL}/recipes/${recipeId}/like`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
