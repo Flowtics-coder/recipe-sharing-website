@@ -86,12 +86,21 @@ const CommentSection = ({ recipeId }) => {
       alert(error.response?.data?.message || 'Lỗi khi xóa bình luận');
     }
   };
+  const averageRating =
+  comments.length === 0
+    ? 0
+    : (comments.reduce((acc, item) => acc + (item.rating || 0), 0) / comments.length).toFixed(1);
 
   return (
     <div>
-      <h3 style={{ margin: '0 0 16px', color: 'var(--herb-dark)' }}>
-        Đánh giá & Bình luận ({comments.length})
-      </h3>
+      <h3 style={{ margin: '0 0 16px', color: 'var(--herb-dark)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+  <span>Đánh giá & Bình luận ({comments.length})</span>
+  {comments.length > 0 && (
+    <span style={{ fontSize: '0.95rem', background: '#fff8e1', border: '1px solid #ffe082', padding: '2px 10px', borderRadius: '999px', color: '#b26a00' }}>
+      ⭐ {averageRating} / 5
+    </span>
+  )}
+     </h3>
 
       {user ? (
         <form
