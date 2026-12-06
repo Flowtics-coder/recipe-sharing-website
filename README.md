@@ -8,6 +8,12 @@ Dự án Bài tập lớn cuối kỳ môn **Lập trình Web** — Xây dựng 
   - **Backend:** Node.js, Express, JWT (`jsonwebtoken`), `bcryptjs`, `cors`, `dotenv`
   - **Cơ sở dữ liệu:** MongoDB Atlas, Mongoose ODM
 
+## Demo trực tuyến
+- **Website (Frontend - Vercel):** https://recipe-sharing-website-chi.vercel.app
+- **Backend API (Render):** https://recipe-sharing-website-xnaf.onrender.com
+
+> *Lưu ý khi truy cập lần đầu: Backend sử dụng gói miễn phí của Render nên server sẽ tự tạm nghỉ sau 15 phút không có truy cập; lần mở đầu tiên có thể mất khoảng 30–50 giây để khởi động lại.*
+
 ---
 
 ## Mục lục
@@ -140,6 +146,9 @@ npm run dev                 # Chạy Frontend tại http://localhost:5173
 
 Mặc định Frontend kết nối tới `http://localhost:5000/api` (có thể cấu hình qua biến `VITE_API_URL` trong `frontend/.env` khi deploy).
 
+### Triển khai (Production)
+- **Backend (Render):** Root Directory `backend`, Build Command `npm install`, Start Command `npm start`, cấu hình các biến môi trường `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`.
+- **Frontend (Vercel):** Root Directory `frontend`, cấu hình file `frontend/vercel.json` để hỗ trợ điều hướng SPA và thêm biến môi trường `VITE_API_URL=https://recipe-sharing-website-xnaf.onrender.com/api`.
 ### Tài khoản mẫu dùng để kiểm thử
 
 | Email | Mật khẩu | Vai trò | Quyền hạn kiểm thử |
