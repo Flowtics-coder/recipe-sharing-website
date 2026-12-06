@@ -90,6 +90,7 @@ const CommentSection = ({ recipeId }) => {
   comments.length === 0
     ? 0
     : (comments.reduce((acc, item) => acc + (item.rating || 0), 0) / comments.length).toFixed(1);
+  console.log('current user:', user, 'comments:', comments);
 
   return (
     <div>
@@ -163,9 +164,10 @@ const CommentSection = ({ recipeId }) => {
           <p className="muted">Chưa có bình luận nào. Hãy là người đầu tiên!</p>
         ) : (
           comments.map((comment) => {
-            const isOwner = user && comment.user?._id === user._id;
-            const isAdmin = user && user.role === 'admin';
-
+           const currentId = user?._id || user?.id;
+           const commentUserId = comment.user?._id || comment.user;
+           const isOwner = Boolean(currentId && commentUserId) && String(currentId) === String(commentUserId);
+           const isAdmin = user && user.role === 'admin';
             return (
               <div
                 key={comment._id}
