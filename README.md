@@ -39,7 +39,7 @@ Dự án được chia theo mô hình **4 Module dọc (Vertical Slice)** — m�
 | **A** | **Phạm Đức Đỗ** | `phamducdo-xinchao` | `feature/auth-user` | Đăng ký, đăng nhập (JWT, bcrypt), phân quyền `user`/`admin`, quản lý hồ sơ cá nhân & CRUD người dùng (Admin). |
 | **B** | **Đàm Đức Phong** | `Flowtics-coder` | `feature/recipe` | Khởi tạo hạ tầng chung (`server.js`, `errorMiddleware.js`, 4 Models), CRUD công thức nấu ăn, trang quản trị công thức & dữ liệu mẫu. |
 | **C** | **Nguyễn Trí Dũng** | `ntridung1234-afk` | `feature/auth-comment` | CRUD bình luận & đánh giá sao (1–5 sao), tự động tính điểm trung bình món ăn và chức năng Thích/Bỏ thích (Like/Unlike). |
-| **D** | **Vũ Văn Quân** | — | `feature/search-collection`<br>`feature/search-collection-be` | Tìm kiếm công thức theo từ khóa (tên món, nguyên liệu), lọc danh mục, sắp xếp và CRUD Bộ sưu tập cá nhân (sử dụng Zustand). |
+| **D** | **Vũ Văn Quân** | `quanlovezata3110-afk` | `feature/search-collection`<br>`feature/search-collection-be` | Tìm kiếm công thức theo từ khóa (tên món, nguyên liệu), lọc danh mục, sắp xếp và CRUD Bộ sưu tập cá nhân (sử dụng Zustand). |
 
 ---
 
@@ -256,7 +256,7 @@ Hệ thống gồm **4 Collections** có quan hệ tham chiếu lẫn nhau thôn
 
 ## 8. Chi tiết Module D: Tìm kiếm và Bộ sưu tập
 
-**Người thực hiện:** Vũ Văn Quân · **Nhánh:** `feature/search-collection`, `feature/search-collection-be`
+**Người thực hiện:** Vũ Văn Quân (`quanlovezata3110-afk`) · **Nhánh:** `feature/search-collection`, `feature/search-collection-be`
 
 ### 8.1. Chức năng & CRUD Bộ sưu tập
 
